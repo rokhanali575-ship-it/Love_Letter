@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Love Letter For You ❤</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <div class="main-card">
+
+    <div id="scene1" class="scene active">
+      <div class="icon-header">💌</div>
+      <p class="tagline">A LOVE LETTER AWAITS</p>
+      <h2>Someone Sent You<br>A Special Letter ❤</h2>
+      <button class="pink-btn" onclick="openEnvelopeScene()">
+        <span>✉</span> Open Letter
+      </button>
+    </div>
+
+    <div id="scene2" class="scene">
+      <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+          <div class="flap"></div>
+          <div class="pocket"></div>
+          <div class="wax-seal" onclick="breakSeal()">❤</div>
+        </div>
+      </div>
+      <p class="instruction-text" id="instructText">Tap the wax seal to open 💖</p>
+    </div>
+
+    <div id="scene3" class="scene">
+      <div class="letter-box">
+        <div class="letter-header">
+          <span class="date">📅 <span id="currentDate"></span>, with love</span>
+        </div>
+        <h2 class="salutation">Dear Mohterma,</h2>
+        
+        <div class="letter-content" id="typewriterText"></div>
+
+        <div class="letter-footer hidden" id="letterFooter">
+          <p class="signature">Yours forever, ❤</p>
+          <button class="replay-btn" onclick="restart()">🔄 Replay Adventure</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

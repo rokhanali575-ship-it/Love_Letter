@@ -1,0 +1,244 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #ffe5ec 100%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating Hearts Animation Background */
+.bg-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  color: rgba(255, 77, 109, 0.4);
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* Glassmorphism Outer Card Container */
+.main-card {
+  width: 90%;
+  max-width: 440px;
+  min-height: 520px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 40px rgba(255, 117, 143, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.scene {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.scene.active {
+  display: flex;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scene 1 Elements */
+.icon-header {
+  font-size: 50px;
+  margin-bottom: 10px;
+  animation: bounce 2s infinite;
+}
+
+.tagline {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ff4d6d;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+h2 {
+  color: #2b2d42;
+  font-size: 22px;
+  line-height: 1.4;
+  margin-bottom: 35px;
+}
+
+.pink-btn {
+  background: linear-gradient(45deg, #ff4d6d, #ff758f);
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pink-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(255, 77, 109, 0.5);
+}
+
+/* Scene 2 Envelope UI */
+.envelope-wrapper {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  background: #ffb3c1;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  background: #ff4d6d;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(255, 77, 109, 0.5);
+  border: 3px solid #fff;
+  transition: transform 0.3s;
+  z-index: 10;
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.instruction-text {
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+}
+
+/* Scene 3 Letter Box */
+.letter-box {
+  background: #fff8f9;
+  border: 1px solid #ffccd5;
+  border-radius: 16px;
+  padding: 25px 20px;
+  text-align: left;
+  width: 100%;
+  box-shadow: inset 0 0 10px rgba(255, 182, 193, 0.2);
+}
+
+.letter-header {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 12px;
+  border-bottom: 1px stroke #ffe5ec;
+  padding-bottom: 5px;
+}
+
+.salutation {
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+.letter-content {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #333;
+  line-height: 1.5;
+  min-height: 160px;
+  white-space: pre-line;
+}
+
+.letter-footer {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.letter-footer.hidden {
+  display: none;
+}
+
+.signature {
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+.replay-btn {
+  background: #fff;
+  border: 1px solid #ff4d6d;
+  color: #ff4d6d;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  cursor: pointer;
+  align-self: center;
+  transition: 0.3s;
+}
+
+.replay-btn:hover {
+  background: #ff4d6d;
+  color: #fff;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
